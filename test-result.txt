@@ -1,0 +1,5 @@
+GOOGLE_APPLICATION_CREDENTIALS: undefined
+FIRESTORE_EMULATOR_HOST: undefined
+Client config: {"apiKey":"AIzaSyBTWYIMYkPiohV1HYmpetNqqYteXutIvr0","authDomain":"celtic-anchor-45jvd.firebaseapp.com","projectId":"celtic-anchor-45jvd","storageBucket":"celtic-anchor-45jvd.firebasestorage.app","messagingSenderId":"659565275762","appId":"1:659565275762:web:fbc949e4a64cb0a733f0eb"}
+Initializing Web SDK and fetching settings/config...
+Web SDK Success! Exists: false

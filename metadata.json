@@ -1,0 +1,6 @@
+{
+  "name": "Jai Bhavani Youth Association – Ganesh Chanda Tracker",
+  "description": "A highly polished, responsive Progressive Web App (PWA) to track Ganeshotsav contributions, budgets, and expenses with administrative authorization gates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

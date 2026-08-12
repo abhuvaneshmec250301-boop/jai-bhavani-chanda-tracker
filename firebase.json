@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "database": "ai-studio-jaibhavaniyoutha-3dbc2adb-6edd-4e2d-96c9-a4abcb5b0429",
+    "rules": "firestore.rules"
+  }
+}

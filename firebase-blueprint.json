@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "Donor": {
+      "title": "Donor",
+      "description": "Chanda collection details for an individual house/donor.",
+      "type": "object",
+      "properties": {
+        "receiptNo": {
+          "type": "string",
+          "description": "Auto-incrementing receipt number of format REC-XXXX"
+        },
+        "houseNo": {
+          "type": "string",
+          "description": "House number of the donor"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the donor"
+        },
+        "fatherName": {
+          "type": "string",
+          "description": "Father's name of the donor"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "10-digit mobile number"
+        },
+        "area": {
+          "type": "string",
+          "description": "Area or street name"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total committed amount"
+        },
+        "amountPaid": {
+          "type": "number",
+          "description": "Amount collected or paid so far"
+        },
+        "balanceDue": {
+          "type": "number",
+          "description": "Pending amount to be paid"
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["Cash", "UPI", "Bank Transfer", "Cheque"]
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of transaction"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional remarks or comments"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Paid", "Partial", "Pending"]
+        }
+      },
+      "required": ["receiptNo", "houseNo", "name", "amount", "amountPaid", "balanceDue", "status", "paymentMode", "date"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Expense record for festival arrangement.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["Idol", "Decoration", "Lighting", "DJ", "Crane", "Prasadam", "Food", "Printing", "Miscellaneous"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total spent amount"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the expense"
+        },
+        "description": {
+          "type": "string",
+          "description": "Details about what the money was spent on"
+        },
+        "billUrl": {
+          "type": "string",
+          "description": "Optional attachment URL of receipt or bill"
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "Name of the admin or committee member who added this expense"
+        }
+      },
+      "required": ["category", "amount", "date", "description", "addedBy"]
+    },
+    "CommitteeMember": {
+      "title": "CommitteeMember",
+      "description": "Details of the youth association committee member.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the member"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Contact number"
+        },
+        "position": {
+          "type": "string",
+          "enum": ["President", "Vice President", "Secretary", "Treasurer", "Volunteer"]
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Profile picture URL or local placeholder"
+        }
+      },
+      "required": ["name", "mobile", "position"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Association global parameters and options.",
+      "type": "object",
+      "properties": {
+        "associationName": {
+          "type": "string",
+          "description": "Name of the association"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Association logo image URL"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Theme flavor"
+        },
+        "upiId": {
+          "type": "string",
+          "description": "VPA/UPI ID for QR collections"
+        },
+        "contactNo": {
+          "type": "string",
+          "description": "Association contact phone"
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical headquarters address"
+        },
+        "festivalYear": {
+          "type": "string",
+          "description": "Year of the festival, e.g., 2025"
+        }
+      },
+      "required": ["associationName", "theme", "upiId", "festivalYear"]
+    },
+    "DevoteeSignup": {
+      "title": "DevoteeSignup",
+      "description": "Details of signed up devotee users.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the devotee"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "10-digit mobile number"
+        },
+        "signedUpAt": {
+          "type": "string",
+          "description": "Timestamp of signup"
+        }
+      },
+      "required": ["name", "mobile", "signedUpAt"]
+    },
+    "LiveUpdate": {
+      "title": "LiveUpdate",
+      "description": "Automated ledger updates created by organizer actions.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "High level brief of update"
+        },
+        "message": {
+          "type": "string",
+          "description": "Formatted announcement text"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "category": {
+          "type": "string",
+          "description": "donor, expense, or member"
+        },
+        "action": {
+          "type": "string",
+          "description": "add, edit, or delete"
+        }
+      },
+      "required": ["title", "message", "timestamp", "category", "action"]
+    },
+    "Sponsor": {
+      "title": "Sponsor",
+      "description": "Event sponsors list managed by organizers.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the sponsor company or individual"
+        },
+        "sponsorType": {
+          "type": "string",
+          "description": "Sponsorship type or level, e.g. Gold, Silver, Prasadam, etc."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Sponsorship contribution amount"
+        },
+        "contactPerson": {
+          "type": "string",
+          "description": "Optional contact person name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional phone number"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Optional image/logo URL"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional notes"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Paid", "Pending"]
+        }
+      },
+      "required": ["name", "sponsorType", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "/donors/{donorId}": {
+      "schema": "Donor",
+      "description": "Chanda donations collection tracking"
+    },
+    "/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Festival expense tracking"
+    },
+    "/members/{memberId}": {
+      "schema": "CommitteeMember",
+      "description": "Committee members directory"
+    },
+    "/settings/config": {
+      "schema": "AppSettings",
+      "description": "Global application configuration"
+    },
+    "/signups/{signupId}": {
+      "schema": "DevoteeSignup",
+      "description": "List of devotee registrations"
+    },
+    "/updates/{updateId}": {
+      "schema": "LiveUpdate",
+      "description": "Ledger update events"
+    },
+    "/sponsors/{sponsorId}": {
+      "schema": "Sponsor",
+      "description": "Event sponsorship list and tracking"
+    }
+  }
+}
